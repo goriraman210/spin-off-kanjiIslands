@@ -15,645 +15,605 @@
     <link rel="icon" href="favicon (8).ico" sizes="any">
     <style>
         * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-}
-
-html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    background: #232222;
-    overflow: hidden;
-    font-family: "Yuji Syuku", serif;
-    touch-action: manipulation;
-}
-
-/* タイトル画面 */
-#title-screen {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    background: #232222;
-    color: #fff;
-    font-family: "Yuji Syuku", serif;
-    opacity: 0;
-    transition: opacity 0.8s ease;
-    z-index: 10;
-    padding: 16px;
-}
-
-#title-screen.show {
-    opacity: 1;
-}
-
-#title-screen.hide {
-    opacity: 0;
-    pointer-events: none;
-}
-
-#title-screen h1 {
-    margin: 0;
-    font-size: clamp(36px, 8vw, 64px);
-    line-height: 1.3;
-}
-
-.gradient-text {
-    background: linear-gradient(to bottom, #FFD700, #00C853);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    color: transparent;
-    font-size: clamp(28px, 6.5vw, 52px);
-}
-
-/* 会社名画面 */
-#company-screen {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    background: #232222;
-    font-family: "Yuji Syuku", serif;
-    opacity: 0;
-    transition: opacity .8s ease;
-    z-index: 20;
-    padding: 16px;
-}
-
-#company-screen.show {
-    opacity: 1;
-}
-
-#company-screen.hide {
-    opacity: 0;
-    pointer-events: none;
-}
-
-.company {
-    color: #fff;
-    font-size: clamp(28px, 6vw, 56px);
-    margin-bottom: clamp(24px, 5vw, 50px);
-}
-
-.member-grid {
-    display: grid;
-    grid-template-columns: auto auto;
-    gap: clamp(12px, 3vw, 20px) clamp(24px, 10vw, 120px);
-    justify-content: center;
-}
-
-.member {
-    font-size: clamp(20px, 4.5vw, 40px);
-    background: linear-gradient(to bottom, #ffffff, #66ccff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    color: transparent;
-}
-
-/* OP省略 */
-#skip-screen {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #000;
-    color: #fff;
-    font-family: "Yuji Syuku", serif;
-    opacity: 0;
-    transition: opacity .8s ease;
-    z-index: 30;
-    pointer-events: none;
-}
-
-#skip-screen.show {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-#skip-screen.hide {
-    opacity: 0;
-    pointer-events: none;
-}
-
-#skip-screen h1 {
-    font-size: clamp(32px, 7vw, 60px);
-}
-
-/* スタート画面 */
-#start-screen {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    display: none;
-    justify-content: center;
-    align-items: center;
-    background: #232222;
-    opacity: 0;
-    transition: opacity .8s ease;
-    z-index: 40;
-}
-
-#start-screen.show {
-    display: flex;
-    opacity: 1;
-}
-
-#start-btn {
-    width: min(320px, 80vw);
-    height: clamp(70px, 12vh, 90px);
-    border: none;
-    border-radius: 18px;
-    background: #666;
-    color: #fff;
-    font-size: clamp(28px, 6vw, 40px);
-    font-family: "Yuji Syuku", serif;
-    cursor: pointer;
-    transition: all .25s ease;
-}
-
-#start-btn:hover, #start-btn:active {
-    background: #888;
-    transform: scale(1.05);
-}
-
-/* 名前入力画面 */
-#name-panel {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    display: none;
-    justify-content: center;
-    align-items: center;
-    background: rgba(0, 0, 0, .6);
-    font-family: "Yuji Syuku", serif;
-    z-index: 50;
-    padding: 16px;
-}
-
-#name-panel.show {
-    display: flex;
-}
-
-#name-panel .panel {
-    width: min(500px, 92vw);
-    padding: clamp(20px, 5vw, 35px);
-    background: #6f6f6f;
-    border-radius: 25px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
-}
-
-#name-panel h2 {
-    margin: 0;
-    color: white;
-    font-size: clamp(26px, 6vw, 38px);
-    font-weight: bold;
-    text-align: center;
-}
-
-#player-name {
-    width: 95%;
-    height: 58px;
-    border: none;
-    border-radius: 15px;
-    background: white;
-    font-size: clamp(20px, 4.5vw, 28px);
-    text-align: center;
-    outline: none;
-    font-family: "Yuji Syuku", serif;
-}
-
-#name-ok-btn {
-    width: 95%;
-    height: 62px;
-    border: none;
-    border-radius: 15px;
-    background: #59d8ff;
-    color: white;
-    font-size: clamp(22px, 5vw, 30px);
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-    font-family: "Yuji Syuku", serif;
-}
-
-#name-ok-btn:hover, #name-ok-btn:active {
-    background: #38cbff;
-    transform: scale(1.03);
-}
-
-/* 性別パネル */
-#gender-panel {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    display: none;
-    justify-content: center;
-    align-items: center;
-    background: rgba(0, 0, 0, .6);
-    font-family: "Yuji Syuku", serif;
-    z-index: 60;
-    padding: 16px;
-}
-
-#gender-panel.show {
-    display: flex;
-}
-
-#gender-panel .panel {
-    width: min(500px, 92vw);
-    padding: clamp(20px, 5vw, 35px);
-    background: #6f6f6f;
-    border-radius: 25px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
-}
-
-#gender-panel h2 {
-    margin: 0;
-    color: white;
-    font-size: clamp(28px, 6.5vw, 40px);
-}
-
-.gender-area {
-    width: 100%;
-    display: flex;
-    justify-content: space-around;
-}
-
-.gender-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    cursor: pointer;
-}
-
-.gender-icon {
-    width: clamp(74px, 18vw, 90px);
-    height: clamp(74px, 18vw, 90px);
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 48px;
-    color: white;
-}
-
-.gender-icon img {
-    width: 82%;
-    height: 82%;
-    object-fit: contain;
-}
-
-#male-box .gender-icon {
-    background: #4fc3ff;
-}
-
-#female-box .gender-icon {
-    background: #ff6bb5;
-}
-
-.gender-arrow {
-    margin-top: 12px;
-    font-size: 38px;
-    color: white;
-    height: 42px;
-}
-
-#gender-ok-btn {
-    width: 95%;
-    height: 62px;
-    border: none;
-    border-radius: 15px;
-    background: #59d8ff;
-    color: white;
-    font-size: clamp(22px, 5vw, 30px);
-    font-family: "Yuji Syuku", serif;
-    cursor: pointer;
-}
-
-/* プレイヤー生成画面 */
-#create-screen {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    display: none;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    background: #232222;
-    z-index: 5;
-}
-
-#create-screen.show {
-    display: flex;
-}
-
-#gear {
-    position: fixed;
-    left: 50%;
-    top: 35%;
-    transform: translate(-50%, -50%);
-    transition: left 1.2s ease, top 1.2s ease;
-    z-index: 1000;
-    color: #fff;
-}
-
-#gear.move {
-    animation: gearMove 1.2s ease forwards;
-}
-
-@keyframes gearMove {
-    0% { transform: translate(-50%, -50%) rotate(0deg); font-size: 39px; }
-    40% { transform: translate(-50%, -50%) rotate(360deg); font-size: 58px; }
-    75% { transform: translate(-50%, -50%) rotate(630deg); font-size: 48px; }
-    100% { transform: translate(-50%, -50%) rotate(720deg); font-size: 27px; }
-}
-
-#scroll-icon.move {
-    animation: scrollMove 1.2s ease forwards;
-}
-
-@keyframes scrollMove {
-    0% { transform: translate(0, -50%) rotate(0deg); font-size: 60px; }
-    40% { transform: translate(0, -50%) rotate(360deg); font-size: 58px; }
-    75% { transform: translate(0, -50%) rotate(630deg); font-size: 48px; }
-    100% { transform: translate(0, -50%) rotate(720deg); font-size: 27px; }
-}
-
-/* 主人公を少し下に下げる */
-#player-ball {
-    position: fixed;
-    left: 50%;
-    top: 52%;
-    width: clamp(64px, 14vw, 80px);
-    height: clamp(64px, 14vw, 80px);
-    object-fit: contain;
-    transform: translate(-50%, -50%);
-    transition: left 0.2s ease, top 0.2s ease;
-    border-radius: 50%;
-    background: #4fc3ff;
-    z-index: 600;
-}
-
-/* メッセージ表示（左下） */
-#skip-text {
-    position: fixed;
-    left: 16px;
-    bottom: clamp(110px, 18vh, 130px);
-    right: 16px;
-    color: white;
-    font-size: clamp(16px, 3.8vw, 24px);
-    font-family: "Yuji Syuku", serif;
-    opacity: 0.9;
-    user-select: none;
-    z-index: 1200;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
-    pointer-events: none;
-}
-
-#top-bar {
-    position: fixed;
-    top: -80px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 86%;
-    max-width: 900px;
-    height: 35px;
-    background: #808080;
-    border-radius: 12px;
-    transition: top .6s ease;
-}
-
-#top-bar.show {
-    top: 24px;
-    z-index: 999;
-}
-
-#scroll-icon {
-    position: fixed;
-    top: 50%;
-    right: 10%;
-    width: 72px;
-    height: 72px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: clamp(44px, 9vw, 60px);
-    color: #fff;
-    opacity: 0;
-    transform: translate(50px, -50%);
-    transition: all .8s ease;
-    z-index: 1000;
-}
-
-#scroll-icon.show {
-    opacity: 1;
-    transform: translate(0, -50%);
-}
-
-#op-video {
-    width: min(85%, 960px);
-    max-height: 75vh;
-    height: auto;
-}
-
-#op-start-btn {
-    display: none;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: min(320px, 80vw);
-    height: clamp(70px, 12vh, 90px);
-    border: none;
-    border-radius: 18px;
-    background: #666;
-    color: white;
-    font-size: clamp(28px, 6vw, 40px);
-    font-family: "Yuji Syuku", serif;
-    cursor: pointer;
-    opacity: 0;
-    transition: opacity .8s ease;
-    z-index: 35;
-}
-
-#op-start-btn.show {
-    opacity: 1;
-}
-
-#op-start-btn:hover, #op-start-btn:active {
-    background: #888;
-}
-
-/* 敵（ふわっと表示） */
-#enemy {
-    position: fixed;
-    width: clamp(64px, 14vw, 80px);
-    height: clamp(64px, 14vw, 80px);
-    object-fit: contain;
-    left: 50%;
-    top: 35%;
-    transform: translate(-50%, -50%);
-    z-index: 500;
-    display: none;
-    opacity: 0;
-    transition: opacity 0.9s ease;
-    mix-blend-mode: screen;
-}
-
-#enemy.fade-in {
-    opacity: 1;
-}
-
-/* 敵の頭上（少し上＆ふわっと表示） */
-#enemy-kanji {
-    position: fixed;
-    left: 50%;
-    top: calc(35% - 105px);
-    transform: translateX(-50%);
-    color: white;
-    text-align: center;
-    font-family: "Yuji Syuku", serif;
-    font-size: clamp(22px, 5vw, 28px);
-    z-index: 501;
-    display: none;
-    opacity: 0;
-    transition: opacity 0.9s ease;
-    pointer-events: none;
-}
-
-#enemy-kanji.fade-in {
-    opacity: 1;
-}
-
-/* サカナ上のsakanaだけ JetBrains Mono */
-#enemy-romaji {
-    font-family: "JetBrains Mono", monospace;
-    font-size: clamp(16px, 4vw, 20px);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    margin-top: 2px;
-}
-
-/* 敵の消滅アニメーション */
-@keyframes fadeOutEnemy {
-    from {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-    }
-    to {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(1.2);
-    }
-}
-
-.enemy-fade-out {
-    animation: fadeOutEnemy 0.8s ease forwards !important;
-}
-
-/* モバイルソフトキーボード呼び出し用の隠し入力欄 */
-#hidden-mobile-input {
-    position: fixed;
-    opacity: 0;
-    pointer-events: none;
-    width: 1px;
-    height: 1px;
-    top: 0;
-    left: 0;
-}
-
-/* タッチコントローラー（スマホ・タブレット向け） */
-#touch-controls {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 14px;
-    padding: 0 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    z-index: 1400;
-    pointer-events: none;
-}
-
-/* 歯車画面のときは Z / スキップ ボタンを消す */
-#create-screen.show ~ #touch-controls #btn-skip-z {
-    display: none;
-}
-
-.touch-group {
-    display: flex;
-    gap: 10px;
-    pointer-events: auto;
-}
-
-.touch-btn {
-    min-width: 54px;
-    height: 54px;
-    padding: 0 14px;
-    border-radius: 14px;
-    border: 2px solid rgba(255, 255, 255, 0.28);
-    background: rgba(90, 90, 95, 0.72);
-    color: #fff;
-    font-family: "Yuji Syuku", serif;
-    font-size: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    user-select: none;
-    touch-action: none;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-}
-
-.touch-btn:active, .touch-btn.active {
-    background: rgba(89, 216, 255, 0.85);
-    color: #111;
-    transform: scale(0.95);
-}
-
-.touch-btn.small-label {
-    font-size: 15px;
-}
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: #232222;
+            overflow: hidden;
+            font-family: "Yuji Syuku", serif;
+            touch-action: manipulation;
+        }
+
+        /* タイトル画面 */
+        #title-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: #232222;
+            color: #fff;
+            font-family: "Yuji Syuku", serif;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            z-index: 10;
+            padding: 16px;
+        }
+
+        #title-screen.show {
+            opacity: 1;
+        }
+
+        #title-screen.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #title-screen h1 {
+            margin: 0;
+            font-size: clamp(36px, 8vw, 64px);
+            line-height: 1.3;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to bottom, #FFD700, #00C853);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            font-size: clamp(28px, 6.5vw, 52px);
+        }
+
+        /* 会社名画面 */
+        #company-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: #232222;
+            font-family: "Yuji Syuku", serif;
+            opacity: 0;
+            transition: opacity .8s ease;
+            z-index: 20;
+            padding: 16px;
+        }
+
+        #company-screen.show {
+            opacity: 1;
+        }
+
+        #company-screen.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .company {
+            color: #fff;
+            font-size: clamp(28px, 6vw, 56px);
+            margin-bottom: clamp(24px, 5vw, 50px);
+        }
+
+        .member-grid {
+            display: grid;
+            grid-template-columns: auto auto;
+            gap: clamp(12px, 3vw, 20px) clamp(24px, 10vw, 120px);
+            justify-content: center;
+        }
+
+        .member {
+            font-size: clamp(20px, 4.5vw, 40px);
+            background: linear-gradient(to bottom, #ffffff, #66ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* OP省略 */
+        #skip-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000;
+            color: #fff;
+            font-family: "Yuji Syuku", serif;
+            opacity: 0;
+            transition: opacity .8s ease;
+            z-index: 30;
+            pointer-events: none;
+        }
+
+        #skip-screen.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #skip-screen.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #skip-screen h1 {
+            font-size: clamp(32px, 7vw, 60px);
+        }
+
+        /* 名前入力画面 */
+        #name-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, .6);
+            font-family: "Yuji Syuku", serif;
+            z-index: 50;
+            padding: 16px;
+        }
+
+        #name-panel.show {
+            display: flex;
+        }
+
+        #name-panel .panel {
+            width: min(500px, 92vw);
+            padding: clamp(20px, 5vw, 35px);
+            background: #6f6f6f;
+            border-radius: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+        }
+
+        #name-panel h2 {
+            margin: 0;
+            color: white;
+            font-size: clamp(26px, 6vw, 38px);
+            font-weight: bold;
+            text-align: center;
+        }
+
+        #player-name {
+            width: 95%;
+            height: 58px;
+            border: none;
+            border-radius: 15px;
+            background: white;
+            font-size: clamp(20px, 4.5vw, 28px);
+            text-align: center;
+            outline: none;
+            font-family: "Yuji Syuku", serif;
+        }
+
+        #name-ok-btn {
+            width: 95%;
+            height: 62px;
+            border: none;
+            border-radius: 15px;
+            background: #59d8ff;
+            color: white;
+            font-size: clamp(22px, 5vw, 30px);
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: "Yuji Syuku", serif;
+        }
+
+        #name-ok-btn:hover, #name-ok-btn:active {
+            background: #38cbff;
+            transform: scale(1.03);
+        }
+
+        /* 性別パネル */
+        #gender-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, .6);
+            font-family: "Yuji Syuku", serif;
+            z-index: 60;
+            padding: 16px;
+        }
+
+        #gender-panel.show {
+            display: flex;
+        }
+
+        #gender-panel .panel {
+            width: min(500px, 92vw);
+            padding: clamp(20px, 5vw, 35px);
+            background: #6f6f6f;
+            border-radius: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+
+        #gender-panel h2 {
+            margin: 0;
+            color: white;
+            font-size: clamp(28px, 6.5vw, 40px);
+        }
+
+        .gender-area {
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .gender-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .gender-icon {
+            width: clamp(74px, 18vw, 90px);
+            height: clamp(74px, 18vw, 90px);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 48px;
+            color: white;
+        }
+
+        .gender-icon img {
+            width: 82%;
+            height: 82%;
+            object-fit: contain;
+        }
+
+        #male-box .gender-icon {
+            background: #4fc3ff;
+        }
+
+        #female-box .gender-icon {
+            background: #ff6bb5;
+        }
+
+        .gender-arrow {
+            margin-top: 12px;
+            font-size: 38px;
+            color: white;
+            height: 42px;
+        }
+
+        #gender-ok-btn {
+            width: 95%;
+            height: 62px;
+            border: none;
+            border-radius: 15px;
+            background: #59d8ff;
+            color: white;
+            font-size: clamp(22px, 5vw, 30px);
+            font-family: "Yuji Syuku", serif;
+            cursor: pointer;
+        }
+
+        /* プレイヤー生成画面 */
+        #create-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background: #232222;
+            z-index: 5;
+        }
+
+        #create-screen.show {
+            display: flex;
+        }
+
+        #gear {
+            position: fixed;
+            left: 50%;
+            top: 35%;
+            transform: translate(-50%, -50%);
+            transition: left 1.2s ease, top 1.2s ease;
+            z-index: 1000;
+            color: #fff;
+        }
+
+        #gear.move {
+            animation: gearMove 1.2s ease forwards;
+        }
+
+        @keyframes gearMove {
+            0% { transform: translate(-50%, -50%) rotate(0deg); font-size: 39px; }
+            40% { transform: translate(-50%, -50%) rotate(360deg); font-size: 58px; }
+            75% { transform: translate(-50%, -50%) rotate(630deg); font-size: 48px; }
+            100% { transform: translate(-50%, -50%) rotate(720deg); font-size: 27px; }
+        }
+
+        #scroll-icon.move {
+            animation: scrollMove 1.2s ease forwards;
+        }
+
+        @keyframes scrollMove {
+            0% { transform: translate(0, -50%) rotate(0deg); font-size: 60px; }
+            40% { transform: translate(0, -50%) rotate(360deg); font-size: 58px; }
+            75% { transform: translate(0, -50%) rotate(630deg); font-size: 48px; }
+            100% { transform: translate(0, -50%) rotate(720deg); font-size: 27px; }
+        }
+
+        /* 主人公を少し下に下げる */
+        #player-ball {
+            position: fixed;
+            left: 50%;
+            top: 52%;
+            width: clamp(64px, 14vw, 80px);
+            height: clamp(64px, 14vw, 80px);
+            object-fit: contain;
+            transform: translate(-50%, -50%);
+            transition: left 0.2s ease, top 0.2s ease;
+            border-radius: 50%;
+            background: #4fc3ff;
+            z-index: 600;
+        }
+
+        /* メッセージ表示（左下） */
+        #skip-text {
+            position: fixed;
+            left: 16px;
+            bottom: clamp(110px, 18vh, 130px);
+            right: 16px;
+            color: white;
+            font-size: clamp(16px, 3.8vw, 24px);
+            font-family: "Yuji Syuku", serif;
+            opacity: 0.9;
+            user-select: none;
+            z-index: 1200;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+            pointer-events: none;
+        }
+
+        #top-bar {
+            position: fixed;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 86%;
+            max-width: 900px;
+            height: 35px;
+            background: #808080;
+            border-radius: 12px;
+            transition: top .6s ease;
+        }
+
+        #top-bar.show {
+            top: 24px;
+            z-index: 999;
+        }
+
+        #scroll-icon {
+            position: fixed;
+            top: 50%;
+            right: 10%;
+            width: 72px;
+            height: 72px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: clamp(44px, 9vw, 60px);
+            color: #fff;
+            opacity: 0;
+            transform: translate(50px, -50%);
+            transition: all .8s ease;
+            z-index: 1000;
+        }
+
+        #scroll-icon.show {
+            opacity: 1;
+            transform: translate(0, -50%);
+        }
+
+        #op-video {
+            width: min(85%, 960px);
+            max-height: 75vh;
+            height: auto;
+        }
+
+        #op-start-btn {
+            display: none;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: min(320px, 80vw);
+            height: clamp(70px, 12vh, 90px);
+            border: none;
+            border-radius: 18px;
+            background: #666;
+            color: white;
+            font-size: clamp(28px, 6vw, 40px);
+            font-family: "Yuji Syuku", serif;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity .8s ease;
+            z-index: 35;
+        }
+
+        #op-start-btn.show {
+            opacity: 1;
+        }
+
+        #op-start-btn:hover, #op-start-btn:active {
+            background: #888;
+        }
+
+        /* 敵（ふわっと表示） */
+        #enemy {
+            position: fixed;
+            width: clamp(64px, 14vw, 80px);
+            height: clamp(64px, 14vw, 80px);
+            object-fit: contain;
+            left: 50%;
+            top: 35%;
+            transform: translate(-50%, -50%);
+            z-index: 500;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.9s ease;
+            mix-blend-mode: screen;
+        }
+
+        #enemy.fade-in {
+            opacity: 1;
+        }
+
+        /* 敵の頭上（少し上＆ふわっと表示） */
+        #enemy-kanji {
+            position: fixed;
+            left: 50%;
+            top: calc(35% - 105px);
+            transform: translateX(-50%);
+            color: white;
+            text-align: center;
+            font-family: "Yuji Syuku", serif;
+            font-size: clamp(22px, 5vw, 28px);
+            z-index: 501;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.9s ease;
+            pointer-events: none;
+        }
+
+        #enemy-kanji.fade-in {
+            opacity: 1;
+        }
+
+        /* サカナ上のsakanaだけ JetBrains Mono */
+        #enemy-romaji {
+            font-family: "JetBrains Mono", monospace;
+            font-size: clamp(16px, 4vw, 20px);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            margin-top: 2px;
+        }
+
+        /* 敵の消滅アニメーション */
+        @keyframes fadeOutEnemy {
+            from {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+        }
+
+        .enemy-fade-out {
+            animation: fadeOutEnemy 0.8s ease forwards !important;
+        }
+
+        /* モバイルソフトキーボード呼び出し用の隠し入力欄 */
+        #hidden-mobile-input {
+            position: fixed;
+            opacity: 0;
+            pointer-events: none;
+            width: 1px;
+            height: 1px;
+            top: 0;
+            left: 0;
+        }
+
+        /* タッチコントローラー（スマホ・タブレット向け） */
+        #touch-controls {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 14px;
+            padding: 0 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            z-index: 1400;
+            pointer-events: none;
+        }
+
+        /* 歯車画面のときは Z / スキップ ボタンを消す */
+        #create-screen.show ~ #touch-controls #btn-skip-z {
+            display: none;
+        }
+
+        .touch-group {
+            display: flex;
+            gap: 10px;
+            pointer-events: auto;
+        }
+
+        .touch-btn {
+            min-width: 54px;
+            height: 54px;
+            padding: 0 14px;
+            border-radius: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.28);
+            background: rgba(90, 90, 95, 0.72);
+            color: #fff;
+            font-family: "Yuji Syuku", serif;
+            font-size: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            touch-action: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+        }
+
+        .touch-btn:active, .touch-btn.active {
+            background: rgba(89, 216, 255, 0.85);
+            color: #111;
+            transform: scale(0.95);
+        }
+
+        .touch-btn.small-label {
+            font-size: 15px;
+        }
     </style>
 
     <!-- Font Awesome 6 CDN 読み込み -->
@@ -701,13 +661,6 @@ html, body {
         </video>
 
         <button id="op-start-btn">
-            START
-        </button>
-    </div>
-
-    <!-- スタート画面 -->
-    <div id="start-screen">
-        <button id="start-btn">
             START
         </button>
     </div>
@@ -792,597 +745,582 @@ html, body {
             <button type="button" class="touch-btn" id="btn-right" aria-label="右移動">→</button>
         </div>
     </div>
+
 <script>
+    document.addEventListener('keydown', function(e) {
+  // Windows: Ctrl + U, Mac: Cmd + Option + U を検知
+  if ((e.ctrlKey && e.key.toLowerCase() === 'u') || 
+      (e.metaKey && e.altKey && e.key.toLowerCase() === 'u')) {
+    e.preventDefault();
+    return false;
+  }
+});
+
+// 1. 右クリックメニューの禁止
+document.addEventListener('contextmenu', function(e) {
+  e.preventDefault();
+});
+
+// 2. ショートカットキーの禁止（Ctrl+U, F12, Ctrl+Shift+I）
+document.addEventListener('keydown', function(e) {
+  // F12キーを禁止
+  if (e.key === 'F12') {
+    e.preventDefault();
+    return false;
+  }
+  // Ctrl + Shift + I (開発者ツール) を禁止
+  if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'i') {
+    e.preventDefault();
+    return false;
+  }
+  // Ctrl + U (ソース表示) を禁止
+  if ((e.ctrlKey && e.key.toLowerCase() === 'u') || 
+      (e.metaKey && e.altKey && e.key.toLowerCase() === 'u')) {
+    e.preventDefault();
+    return false;
+  }
+});
+
     function showWMessage() {
-    document.getElementById("skip-text").textContent =
-        "↑ 上矢印キー(Wキー)を押すんだ!!";
-}
-
-const title = document.getElementById("title-screen");
-const company = document.getElementById("company-screen");
-const skip = document.getElementById("skip-screen");
-
-const startScreen = document.getElementById("start-screen");
-const startBtn = document.getElementById("start-btn");
-
-const nameScreen = document.getElementById("name-panel");
-const nameOk = document.getElementById("name-ok-btn");
-const playerName = document.getElementById("player-name");
-const maleBox = document.getElementById("male-box");
-const femaleBox = document.getElementById("female-box");
-
-const maleArrow = document.getElementById("male-arrow");
-const femaleArrow = document.getElementById("female-arrow");
-
-const genderOkBtn = document.getElementById("gender-ok-btn");
-
-const opVideo = document.getElementById("op-video");
-const opStartBtn = document.getElementById("op-start-btn");
-
-const gear = document.getElementById("gear");
-const enemy = document.getElementById("enemy");
-const enemyKanji = document.getElementById("enemy-kanji");
-const scrollIcon = document.getElementById("scroll-icon");
-const playerMove = document.getElementById("player-ball");
-const hiddenMobileInput = document.getElementById("hidden-mobile-input");
-const btnSkipZ = document.getElementById("btn-skip-z");
-
-const gearSound = new Audio("gear.mp3");
-gearSound.volume = 0.6;
-
-let selectedGender = "";
-let playerCanMove = false;
-let gearSize = 13;
-let barShown = false;
-let canMoveRight = false;
-
-let enemyX = 50;
-let enemyY = 35;
-
-let enemyActive = false;
-let enemyDefeated = false;
-let scrollMoved = false;
-
-let playerX = 50;
-let playerY = 52;
-
-let upPressTimer = null;
-let pikagoriShown = false;
-
-function updateSkipButtonVisibility() {
-    const isCreateScreen = document.getElementById("create-screen").classList.contains("show");
-    if (btnSkipZ) {
-        btnSkipZ.style.display = isCreateScreen ? "none" : "flex";
+        document.getElementById("skip-text").textContent =
+            "↑ 上矢印キー(Wキー)を押すんだ!!";
     }
-}
 
-function openMobileKeyboard() {
-    hiddenMobileInput.value = "";
-    hiddenMobileInput.focus({ preventScroll: true });
-    hiddenMobileInput.click();
-}
+    const title = document.getElementById("title-screen");
+    const company = document.getElementById("company-screen");
+    const skip = document.getElementById("skip-screen");
 
-function spawnSakanaAndOpenKeyboard() {
-    enemyActive = true;
-    enemy.style.display = "block";
-    enemyKanji.style.display = "block";
+    const nameScreen = document.getElementById("name-panel");
+    const nameOk = document.getElementById("name-ok-btn");
+    const playerName = document.getElementById("player-name");
+    const maleBox = document.getElementById("male-box");
+    const femaleBox = document.getElementById("female-box");
 
-    enemyX = 50;
-    enemyY = 35;
+    const maleArrow = document.getElementById("male-arrow");
+    const femaleArrow = document.getElementById("female-arrow");
 
-    enemy.style.left = enemyX + "%";
-    enemy.style.top = enemyY + "%";
+    const genderOkBtn = document.getElementById("gender-ok-btn");
 
-    enemyKanji.style.left = enemyX + "%";
-    enemyKanji.style.top = "calc(" + enemyY + "% - 105px)";
+    const opVideo = document.getElementById("op-video");
+    const opStartBtn = document.getElementById("op-start-btn");
 
-    requestAnimationFrame(() => {
+    const gear = document.getElementById("gear");
+    const enemy = document.getElementById("enemy");
+    const enemyKanji = document.getElementById("enemy-kanji");
+    const scrollIcon = document.getElementById("scroll-icon");
+    const playerMove = document.getElementById("player-ball");
+    const hiddenMobileInput = document.getElementById("hidden-mobile-input");
+    const btnSkipZ = document.getElementById("btn-skip-z");
+
+    hiddenMobileInput.setAttribute("inputmode", "latin");
+    hiddenMobileInput.setAttribute("enterkeyhint", "done");
+
+    const gearSound = new Audio("gear.mp3");
+    gearSound.volume = 0.6;
+
+    let selectedGender = "";
+    let playerCanMove = false;
+    let gearSize = 13;
+    let barShown = false;
+    let canMoveRight = false;
+
+    let enemyX = 50;
+    let enemyY = 35;
+
+    let enemyActive = false;
+    let enemyDefeated = false;
+    let scrollMoved = false;
+
+    let playerX = 50;
+    let playerY = 52;
+
+    let upPressTimer = null;
+    let minnnaShown = false;
+
+    function updateSkipButtonVisibility() {
+        const isCreateScreen = document.getElementById("create-screen").classList.contains("show");
+        if (btnSkipZ) {
+            btnSkipZ.style.display = isCreateScreen ? "none" : "flex";
+        }
+    }
+
+    function openRomanKeyboard() {
+        hiddenMobileInput.value = "";
+        hiddenMobileInput.style.pointerEvents = "auto";
+        hiddenMobileInput.focus({ preventScroll: true });
+        hiddenMobileInput.click();
+        setTimeout(() => {
+            hiddenMobileInput.style.pointerEvents = "none";
+        }, 300);
+    }
+
+    function spawnSakanaAndOpenKeyboard() {
+        enemyActive = true;
+        enemy.style.display = "block";
+        enemyKanji.style.display = "block";
+
+        enemyX = 50;
+        enemyY = 35;
+
+        enemy.style.left = enemyX + "%";
+        enemy.style.top = enemyY + "%";
+
+        enemyKanji.style.left = enemyX + "%";
+        enemyKanji.style.top = "calc(" + enemyY + "% - 105px)";
+
         requestAnimationFrame(() => {
-            enemy.classList.add("fade-in");
-            enemyKanji.classList.add("fade-in");
-            openMobileKeyboard();
+            requestAnimationFrame(() => {
+                enemy.classList.add("fade-in");
+                enemyKanji.classList.add("fade-in");
+                openRomanKeyboard();
+            });
         });
-    });
-}
-
-// =========================
-// タイトル・会社・OP演出
-// =========================
-setTimeout(() => {
-    title.classList.add("show");
-}, 300);
-
-setTimeout(() => {
-    title.classList.remove("show");
-    title.classList.add("hide");
-}, 2000);
-
-setTimeout(() => {
-    company.classList.add("show");
-}, 2800);
-
-setTimeout(() => {
-    company.classList.remove("show");
-    company.classList.add("hide");
-}, 4800);
-
-setTimeout(() => {
-    skip.classList.add("show");
-    opVideo.currentTime = 0;
-    opVideo.play().catch(() => {});
-}, 5600);
-
-// =========================
-// START画面
-// =========================
-startBtn.addEventListener("click", () => {
-    startScreen.classList.remove("show");
-    startScreen.style.display = "none";
-    nameScreen.classList.add("show");
-});
-
-// =========================
-// 名前決定
-// =========================
-const savedName = localStorage.getItem("playerName");
-if (savedName) {
-    playerName.value = savedName;
-}
-
-nameOk.addEventListener("click", () => {
-    const name = playerName.value.trim();
-    if (name === "") {
-        alert("君の名前がわからないぞ！");
-        return;
     }
 
-    localStorage.setItem("playerName", name);
-    nameScreen.classList.remove("show");
-    document.getElementById("gender-panel").classList.add("show");
-});
-
-// =========================
-// 性別選択
-// =========================
-maleBox.addEventListener("click", () => {
-    selectedGender = "男";
-    maleArrow.textContent = "↑";
-    femaleArrow.textContent = "";
-});
-
-femaleBox.addEventListener("click", () => {
-    selectedGender = "女";
-    femaleArrow.textContent = "↑";
-    maleArrow.textContent = "";
-});
-
-genderOkBtn.addEventListener("click", () => {
-    if (selectedGender === "") {
-        alert("性別を選んでくれ！");
-        return;
-    }
-
-    localStorage.setItem("gender", selectedGender);
-    document.getElementById("gender-panel").classList.remove("show");
-    document.getElementById("create-screen").classList.add("show");
-    updateSkipButtonVisibility();
-    showWMessage();
-
-    if (selectedGender === "男") {
-        playerMove.style.background = "#4fc3ff";
-    } else if (selectedGender === "女") {
-        playerMove.style.background = "#ff6bb5";
-    }
-});
-
-// =========================
-// スキップ処理（Zキー / タッチボタン共通）
-// =========================
-function triggerSkip() {
-    if (!localStorage.getItem("playerName") || !localStorage.getItem("gender")) {
-        alert("先に名前と性別を決めてくれ！");
-        return;
-    }
-    if (document.getElementById("create-screen").classList.contains("show")) {
-        return;
-    }
-
-    document.body.style.transition = "opacity .6s ease";
-    document.body.style.opacity = "0";
+    // =========================
+    // タイトル・会社・OP演出
+    // =========================
+    setTimeout(() => {
+        title.classList.add("show");
+    }, 300);
 
     setTimeout(() => {
-        title.style.display = "none";
-        company.style.display = "none";
-        skip.style.display = "none";
-        startScreen.classList.remove("show");
-        startScreen.style.display = "none";
-        nameScreen.classList.remove("show");
-        document.getElementById("gender-panel").classList.remove("show");
+        title.classList.remove("show");
+        title.classList.add("hide");
+    }, 2000);
 
-        const currentGender = localStorage.getItem("gender");
-        if (currentGender === "男") {
-            playerMove.style.background = "#4fc3ff";
-        } else if (currentGender === "女") {
-            playerMove.style.background = "#ff6bb5";
+    setTimeout(() => {
+        company.classList.add("show");
+    }, 2800);
+
+    setTimeout(() => {
+        company.classList.remove("show");
+        company.classList.add("hide");
+    }, 4800);
+
+    setTimeout(() => {
+        skip.classList.add("show");
+        opVideo.currentTime = 0;
+        opVideo.play().catch(() => {});
+    }, 5600);
+
+    // =========================
+    // 名前決定
+    // =========================
+    const savedName = localStorage.getItem("playerName");
+    if (savedName) {
+        playerName.value = savedName;
+    }
+
+    nameOk.addEventListener("click", () => {
+        const name = playerName.value.trim();
+        if (name === "") {
+            alert("君の名前がわからないぞ！");
+            return;
         }
 
+        localStorage.setItem("playerName", name);
+        nameScreen.classList.remove("show");
+        document.getElementById("gender-panel").classList.add("show");
+    });
+
+    // =========================
+    // 性別選択
+    // =========================
+    maleBox.addEventListener("click", () => {
+        selectedGender = "男";
+        maleArrow.textContent = "↑";
+        femaleArrow.textContent = "";
+    });
+
+    femaleBox.addEventListener("click", () => {
+        selectedGender = "女";
+        femaleArrow.textContent = "↑";
+        maleArrow.textContent = "";
+    });
+
+    genderOkBtn.addEventListener("click", () => {
+        if (selectedGender === "") {
+            alert("性別を選んでくれ！");
+            return;
+        }
+
+        localStorage.setItem("gender", selectedGender);
+        document.getElementById("gender-panel").classList.remove("show");
         document.getElementById("create-screen").classList.add("show");
         updateSkipButtonVisibility();
         showWMessage();
 
-        document.body.style.opacity = "1";
-    }, 600);
-}
-
-document.addEventListener("keydown", (e) => {
-    if (e.key.toLowerCase() === "z") {
-        triggerSkip();
-    }
-});
-
-// =========================
-// 上入力（歯車成長 / 3秒長押しでピカごり）
-// =========================
-function handleUpPressStart() {
-    if (!document.getElementById("create-screen").classList.contains("show")) return;
-
-    if (enemyDefeated && !pikagoriShown) {
-        if (!upPressTimer) {
-            upPressTimer = setTimeout(() => {
-                pikagoriShown = true;
-                showPikagori();
-            }, 3000);
+        if (selectedGender === "男") {
+            playerMove.style.background = "#4fc3ff";
+        } else if (selectedGender === "女") {
+            playerMove.style.background = "#ff6bb5";
         }
-        return;
-    }
+    });
 
-    if (barShown) return;
+    // =========================
+    // スキップ処理（Zキー / タッチボタン共通）
+    // =========================
+    function triggerSkip() {
+        if (!localStorage.getItem("playerName") || !localStorage.getItem("gender")) {
+            alert("先に名前と性別を決めてくれ！");
+            return;
+        }
+        if (document.getElementById("create-screen").classList.contains("show")) {
+            return;
+        }
 
-    gearSize += 2;
-    gear.style.fontSize = gearSize + "px";
-
-    if (gearSize >= 39) {
-        document.getElementById("skip-text").textContent =
-            "→ 右矢印キー(Dキー)を押すんだ!!";
-
-        const bar = document.getElementById("top-bar");
-        bar.classList.add("show");
+        document.body.style.transition = "opacity .6s ease";
+        document.body.style.opacity = "0";
 
         setTimeout(() => {
-            gear.classList.add("move");
-            const rect = bar.getBoundingClientRect();
-            gear.style.left = (rect.left + 18) + "px";
-            gear.style.top = (rect.top + rect.height / 2) + "px";
-        }, 600);
-
-        setTimeout(() => {
-            scrollIcon.classList.add("show");
-        }, 1800);
-
-        gearSound.currentTime = 0;
-        gearSound.play().catch(() => {});
-        barShown = true;
-        playerCanMove = true;
-        canMoveRight = true;
-    }
-}
-
-function handleUpPressEnd() {
-    if (upPressTimer) {
-        clearTimeout(upPressTimer);
-        upPressTimer = null;
-    }
-}
-
-// =========================
-// 左右移動処理
-// =========================
-function handleMoveRight() {
-    if (enemyDefeated && !pikagoriShown) return;
-    if (!playerCanMove || !canMoveRight) return;
-
-    playerX += 1.4;
-    if (playerX > 90) playerX = 90;
-    playerMove.style.left = playerX + "%";
-
-    const currentGender = localStorage.getItem("gender");
-    if (currentGender === "男") {
-        playerMove.src = "otoko2.png";
-        playerMove.style.background = "transparent";
-    } else if (currentGender === "女") {
-        playerMove.src = "onnna2.png";
-        playerMove.style.background = "transparent";
-    }
-
-    if (!scrollMoved) {
-        const pRect = playerMove.getBoundingClientRect();
-        const sRect = scrollIcon.getBoundingClientRect();
-
-        if (
-            pRect.right >= sRect.left &&
-            pRect.left <= sRect.right &&
-            pRect.bottom >= sRect.top &&
-            pRect.top <= sRect.bottom
-        ) {
-            scrollMoved = true;
-
-            const bar = document.getElementById("top-bar");
-            const barRect = bar.getBoundingClientRect();
-
-            scrollIcon.classList.add("move");
-            scrollIcon.style.transition = "all 1.2s ease";
-            scrollIcon.style.left = (barRect.left + 70) + "px";
-            scrollIcon.style.top = (barRect.top + barRect.height / 2) + "px";
-            scrollIcon.style.right = "";
-            scrollIcon.style.transform = "translateY(-50%) scale(0.45)";
-
-            document.getElementById("skip-text").textContent = "sakanaと打ってみよう!!";
-
-            setTimeout(() => {
-                spawnSakanaAndOpenKeyboard();
-            }, 1200);
-        }
-    }
-}
-
-function handleMoveLeft() {
-    if (enemyDefeated && !pikagoriShown) return;
-    if (!playerCanMove || !scrollMoved) return;
-
-    playerX -= 1.4;
-    if (playerX < 10) playerX = 10;
-    playerMove.style.left = playerX + "%";
-
-    const currentGender = localStorage.getItem("gender");
-    if (currentGender === "男") {
-        playerMove.src = "otoko3.png";
-        playerMove.style.background = "transparent";
-    } else if (currentGender === "女") {
-        playerMove.src = "onnna3.png";
-        playerMove.style.background = "transparent";
-    }
-}
-
-document.addEventListener("keydown", (e) => {
-    if (document.activeElement === playerName) {
-        return;
-    }
-
-    if (e.key === "w" || e.key === "W" || e.key === "ArrowUp") {
-        handleUpPressStart();
-    } else if (e.key === "d" || e.key === "D" || e.key === "ArrowRight") {
-        handleMoveRight();
-    } else if (e.key === "a" || e.key === "A" || e.key === "ArrowLeft") {
-        handleMoveLeft();
-    }
-});
-
-document.addEventListener("keyup", (e) => {
-    if (e.key === "w" || e.key === "W" || e.key === "ArrowUp") {
-        handleUpPressEnd();
-    }
-});
-
-// =========================
-// OP動画終了〜STARTボタン
-// =========================
-opVideo.addEventListener("ended", () => {
-    opVideo.style.transition = "opacity 1s ease";
-    opVideo.style.opacity = "0";
-
-    setTimeout(() => {
-        opStartBtn.style.display = "block";
-        requestAnimationFrame(() => {
-            opStartBtn.classList.add("show");
-        });
-    }, 1000);
-});
-
-opStartBtn.addEventListener("click", () => {
-    skip.classList.remove("show");
-    skip.classList.add("hide");
-
-    setTimeout(() => {
-        startScreen.classList.add("show");
-    }, 800);
-});
-
-// =========================
-// タイピング判定処理（PC＆スマホ共通）
-// =========================
-const targetWord = "sakana";
-let typedIndex = 0;
-
-function processTypedChar(char) {
-    if (!enemyActive || enemyDefeated) return;
-    if (!char) return;
-
-    if (char.toLowerCase() === targetWord[typedIndex]) {
-        typedIndex++;
-
-        const katiSound = new Audio("PC-Mouse06-1.mp3");
-        katiSound.volume = 0.5;
-        katiSound.play().catch(err => console.log("音声エラーが発生しました", err));
-
-        const currentDisplay = targetWord.slice(0, typedIndex) + "?".repeat(targetWord.length - typedIndex);
-        const enemyRomaji = document.getElementById("enemy-romaji");
-        if (enemyRomaji) {
-            enemyRomaji.innerText = currentDisplay;
-        }
-
-        if (typedIndex === targetWord.length) {
-            enemyDefeated = true;
-            hiddenMobileInput.blur();
-
-            const sakanaSound = new Audio("sakana.mp3");
-            sakanaSound.volume = 0.7;
-            sakanaSound.play().catch(e => console.log("音声エラーが発生しました", e));
-
-            enemy.classList.add("enemy-fade-out");
-            enemyKanji.classList.add("enemy-fade-out");
-
-            setTimeout(() => {
-                enemy.style.display = "none";
-                enemyKanji.style.display = "none";
-            }, 800);
-
-            document.getElementById("skip-text").textContent =
-                "あれっ? あそこの影にいるのはなんだろう?↑キーをおして確かめよう";
+            title.style.display = "none";
+            company.style.display = "none";
+            skip.style.display = "none";
+            nameScreen.classList.remove("show");
+            document.getElementById("gender-panel").classList.remove("show");
 
             const currentGender = localStorage.getItem("gender");
-            playerMove.src = "";
             if (currentGender === "男") {
                 playerMove.style.background = "#4fc3ff";
             } else if (currentGender === "女") {
                 playerMove.style.background = "#ff6bb5";
             }
+
+            document.getElementById("create-screen").classList.add("show");
+            updateSkipButtonVisibility();
+            showWMessage();
+
+            document.body.style.opacity = "1";
+        }, 600);
+    }
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key.toLowerCase() === "z") {
+            triggerSkip();
         }
-    }
-}
-
-window.addEventListener("keydown", (e) => {
-    if (document.activeElement === playerName) return;
-    if (e.key.length === 1) {
-        processTypedChar(e.key);
-    }
-});
-
-hiddenMobileInput.addEventListener("input", (e) => {
-    const val = e.target.value;
-    if (val.length > 0) {
-        const lastChar = val[val.length - 1];
-        processTypedChar(lastChar);
-        e.target.value = "";
-    }
-});
-
-document.getElementById("create-screen").addEventListener("click", (e) => {
-    if (enemyActive && !enemyDefeated && !e.target.closest(".touch-btn")) {
-        openMobileKeyboard();
-    }
-});
-
-// =========================
-// ピカごり出現処理
-// =========================
-function showPikagori() {
-    const pikagori = document.createElement("img");
-    pikagori.src = "pikagori.png";
-    pikagori.id = "pikagori-obj";
-
-    pikagori.style.position = "fixed";
-    pikagori.style.bottom = "86px";
-    pikagori.style.right = "24px";
-    pikagori.style.width = "100px";
-    pikagori.style.height = "100px";
-    pikagori.style.objectFit = "contain";
-    pikagori.style.zIndex = "1500";
-    pikagori.style.opacity = "0";
-    pikagori.style.transition = "opacity 1s ease";
-
-    document.body.appendChild(pikagori);
-
-    setTimeout(() => {
-        pikagori.style.opacity = "1";
-    }, 100);
-}
-
-// =========================
-// タッチボタンのバインド
-// =========================
-const btnLeft = document.getElementById("btn-left");
-const btnUp = document.getElementById("btn-up");
-const btnRight = document.getElementById("btn-right");
-
-btnSkipZ.addEventListener("click", () => {
-    triggerSkip();
-});
-
-function bindHoldButton(btn, onStart, onEnd, repeatIntervalMs = null) {
-    let intervalId = null;
-
-    const start = (ev) => {
-        ev.preventDefault();
-        btn.classList.add("active");
-        onStart();
-        if (repeatIntervalMs) {
-            clearInterval(intervalId);
-            intervalId = setInterval(onStart, repeatIntervalMs);
-        }
-    };
-
-    const end = (ev) => {
-        if (ev) ev.preventDefault();
-        btn.classList.remove("active");
-        if (intervalId) {
-            clearInterval(intervalId);
-            intervalId = null;
-        }
-        if (onEnd) onEnd();
-    };
-
-    btn.addEventListener("pointerdown", start);
-    btn.addEventListener("pointerup", end);
-    btn.addEventListener("pointerleave", end);
-    btn.addEventListener("pointercancel", end);
-}
-
-bindHoldButton(btnLeft, handleMoveLeft, null, 70);
-bindHoldButton(btnRight, handleMoveRight, null, 70);
-bindHoldButton(btnUp, handleUpPressStart, handleUpPressEnd, 140);
-// 隠し入力欄をローマ字（英字・小文字）入力向きに設定
-
-hiddenMobileInput.setAttribute("inputmode", "latin");
-hiddenMobileInput.setAttribute("enterkeyhint", "done");
-
-function openRomanKeyboard() {
-    hiddenMobileInput.value = "";
-    hiddenMobileInput.style.pointerEvents = "auto";
-    hiddenMobileInput.focus({ preventScroll: true });
-    hiddenMobileInput.click();
-    setTimeout(() => {
-        hiddenMobileInput.style.pointerEvents = "none";
-    }, 300);
-}
-
-// enemy表示時（spawnSakanaAndOpenKeyboard 内）に呼ぶ
-function spawnSakanaAndOpenKeyboard() {
-    enemyActive = true;
-    enemy.style.display = "block";
-    enemyKanji.style.display = "block";
-
-    enemyX = 50;
-    enemyY = 35;
-
-    enemy.style.left = enemyX + "%";
-    enemy.style.top = enemyY + "%";
-
-    enemyKanji.style.left = enemyX + "%";
-    enemyKanji.style.top = "calc(" + enemyY + "% - 105px)";
-
-    requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-            enemy.classList.add("fade-in");
-            enemyKanji.classList.add("fade-in");
-            openRomanKeyboard();
-        });
     });
-}
 
-// enemy 自体や画面をタップしたときもキーボードを出す
-enemy.addEventListener("pointerdown", (e) => {
-    e.stopPropagation();
-    if (enemyActive && !enemyDefeated) {
-        openRomanKeyboard();
+    // =========================
+    // 上入力（歯車成長 / 3秒長押しでピカごり）
+    // =========================
+    function handleUpPressStart() {
+        if (!document.getElementById("create-screen").classList.contains("show")) return;
+
+        if (enemyDefeated && !minnnaShown) {
+            if (!upPressTimer) {
+                upPressTimer = setTimeout(() => {
+                    minnnaShown = true;
+                    showMinnna();
+                }, 3000);
+            }
+            return;
+        }
+
+        if (barShown) return;
+
+        gearSize += 2;
+        gear.style.fontSize = gearSize + "px";
+
+        if (gearSize >= 39) {
+            document.getElementById("skip-text").textContent =
+                "→ 右矢印キー(Dキー)を押すんだ!!";
+
+            const bar = document.getElementById("top-bar");
+            bar.classList.add("show");
+
+            setTimeout(() => {
+                gear.classList.add("move");
+                const rect = bar.getBoundingClientRect();
+                gear.style.left = (rect.left + 18) + "px";
+                gear.style.top = (rect.top + rect.height / 2) + "px";
+            }, 600);
+
+            setTimeout(() => {
+                scrollIcon.classList.add("show");
+            }, 1800);
+
+            gearSound.currentTime = 0;
+            gearSound.play().catch(() => {});
+            barShown = true;
+            playerCanMove = true;
+            canMoveRight = true;
+        }
     }
-});
 
-document.getElementById("create-screen").addEventListener("pointerdown", (e) => {
-    if (enemyActive && !enemyDefeated && !e.target.closest(".touch-btn")) {
-        openRomanKeyboard();
+    function handleUpPressEnd() {
+        if (upPressTimer) {
+            clearTimeout(upPressTimer);
+            upPressTimer = null;
+        }
     }
-});
 
+    // =========================
+    // 左右移動処理
+    // =========================
+    function handleMoveRight() {
+        if (enemyDefeated && !minnnaShown) return;
+        if (!playerCanMove || !canMoveRight) return;
+
+        playerX += 1.4;
+        if (playerX > 90) playerX = 90;
+        playerMove.style.left = playerX + "%";
+
+        const currentGender = localStorage.getItem("gender");
+        if (currentGender === "男") {
+            playerMove.src = "otoko2.png";
+            playerMove.style.background = "transparent";
+        } else if (currentGender === "女") {
+            playerMove.src = "onnna2.png";
+            playerMove.style.background = "transparent";
+        }
+
+        if (!scrollMoved) {
+            const pRect = playerMove.getBoundingClientRect();
+            const sRect = scrollIcon.getBoundingClientRect();
+
+            if (
+                pRect.right >= sRect.left &&
+                pRect.left <= sRect.right &&
+                pRect.bottom >= sRect.top &&
+                pRect.top <= sRect.bottom
+            ) {
+                scrollMoved = true;
+
+                const bar = document.getElementById("top-bar");
+                const barRect = bar.getBoundingClientRect();
+
+                scrollIcon.classList.add("move");
+                scrollIcon.style.transition = "all 1.2s ease";
+                scrollIcon.style.left = (barRect.left + 70) + "px";
+                scrollIcon.style.top = (barRect.top + barRect.height / 2) + "px";
+                scrollIcon.style.right = "";
+                scrollIcon.style.transform = "translateY(-50%) scale(0.45)";
+
+                document.getElementById("skip-text").textContent = "sakanaと打ってみよう!!";
+
+                setTimeout(() => {
+                    spawnSakanaAndOpenKeyboard();
+                }, 1200);
+            }
+        }
+    }
+
+    function handleMoveLeft() {
+        if (enemyDefeated && !minnnaShown) return;
+        if (!playerCanMove || !scrollMoved) return;
+
+        playerX -= 1.4;
+        if (playerX < 10) playerX = 10;
+        playerMove.style.left = playerX + "%";
+
+        const currentGender = localStorage.getItem("gender");
+        if (currentGender === "男") {
+            playerMove.src = "otoko3.png";
+            playerMove.style.background = "transparent";
+        } else if (currentGender === "女") {
+            playerMove.src = "onnna3.png";
+            playerMove.style.background = "transparent";
+        }
+    }
+
+    document.addEventListener("keydown", (e) => {
+        if (document.activeElement === playerName) {
+            return;
+        }
+
+        if (e.key === "w" || e.key === "W" || e.key === "ArrowUp") {
+            handleUpPressStart();
+        } else if (e.key === "d" || e.key === "D" || e.key === "ArrowRight") {
+            handleMoveRight();
+        } else if (e.key === "a" || e.key === "A" || e.key === "ArrowLeft") {
+            handleMoveLeft();
+        }
+    });
+
+    document.addEventListener("keyup", (e) => {
+        if (e.key === "w" || e.key === "W" || e.key === "ArrowUp") {
+            handleUpPressEnd();
+        }
+    });
+
+    // =========================
+    // OP動画終了〜STARTボタン（名前入力へ）
+    // =========================
+    opVideo.addEventListener("ended", () => {
+        opVideo.style.transition = "opacity 1s ease";
+        opVideo.style.opacity = "0";
+
+        setTimeout(() => {
+            opStartBtn.style.display = "block";
+            requestAnimationFrame(() => {
+                opStartBtn.classList.add("show");
+            });
+        }, 1000);
+    });
+
+    opStartBtn.addEventListener("click", () => {
+        skip.classList.remove("show");
+        skip.classList.add("hide");
+
+        setTimeout(() => {
+            skip.style.display = "none";
+            nameScreen.classList.add("show");
+        }, 800);
+    });
+
+    // =========================
+    // タイピング判定処理（PC＆スマホ共通）
+    // =========================
+    const targetWord = "sakana";
+    let typedIndex = 0;
+
+    function processTypedChar(char) {
+        if (!enemyActive || enemyDefeated) return;
+        if (!char) return;
+
+        if (char.toLowerCase() === targetWord[typedIndex]) {
+            typedIndex++;
+
+            const katiSound = new Audio("PC-Mouse06-1.mp3");
+            katiSound.volume = 0.5;
+            katiSound.play().catch(err => console.log("音声エラーが発生しました", err));
+
+            const currentDisplay = targetWord.slice(0, typedIndex) + "?".repeat(targetWord.length - typedIndex);
+            const enemyRomaji = document.getElementById("enemy-romaji");
+            if (enemyRomaji) {
+                enemyRomaji.innerText = currentDisplay;
+            }
+
+            if (typedIndex === targetWord.length) {
+                enemyDefeated = true;
+                hiddenMobileInput.blur();
+
+                const sakanaSound = new Audio("sakana.mp3");
+                sakanaSound.volume = 0.7;
+                sakanaSound.play().catch(e => console.log("音声エラーが発生しました", e));
+
+                enemy.classList.add("enemy-fade-out");
+                enemyKanji.classList.add("enemy-fade-out");
+
+                setTimeout(() => {
+                    enemy.style.display = "none";
+                    enemyKanji.style.display = "none";
+                }, 800);
+
+                document.getElementById("skip-text").textContent =
+                    "あれっ? あそこの影にいるのはなんだろう?↑キーをおして確かめよう";
+
+                const currentGender = localStorage.getItem("gender");
+                playerMove.src = "";
+                if (currentGender === "男") {
+                    playerMove.style.background = "#4fc3ff";
+                } else if (currentGender === "女") {
+                    playerMove.style.background = "#ff6bb5";
+                }
+            }
+        }
+    }
+
+    window.addEventListener("keydown", (e) => {
+        if (document.activeElement === playerName) return;
+        if (e.key.length === 1) {
+            processTypedChar(e.key);
+        }
+    });
+
+    hiddenMobileInput.addEventListener("input", (e) => {
+        const val = e.target.value;
+        if (val.length > 0) {
+            const lastChar = val[val.length - 1];
+            processTypedChar(lastChar);
+            e.target.value = "";
+        }
+    });
+
+    enemy.addEventListener("pointerdown", (e) => {
+        e.stopPropagation();
+        if (enemyActive && !enemyDefeated) {
+            openRomanKeyboard();
+        }
+    });
+
+    document.getElementById("create-screen").addEventListener("pointerdown", (e) => {
+        if (enemyActive && !enemyDefeated && !e.target.closest(".touch-btn")) {
+            openRomanKeyboard();
+        }
+    });
+
+    // =========================
+    // ピカごり出現処理
+    // =========================
+    function showMinnna() {
+        const minnna = document.createElement("img");
+        minnna.src = "minnna.png";
+        minnna.id = "minnna-obj";
+
+        minnna.style.position = "fixed";
+        minnna.style.left = "50%";
+        minnna.style.top = "50%";
+        minnna.style.transform = "translate(-50%, -50%)";
+        minnna.style.width = "min(260px, 60vw)";
+        minnna.style.height = "auto";
+        minnna.style.maxHeight = "50vh";
+        minnna.style.objectFit = "contain";
+        minnna.style.zIndex = "1500";
+        minnna.style.opacity = "0";
+        minnna.style.transition = "opacity 1s ease";
+
+        document.body.appendChild(minnna);
+
+        setTimeout(() => {
+            minnna.style.opacity = "1";
+        }, 100);
+    }
+
+    // =========================
+    // タッチボタンのバインド
+    // =========================
+    const btnLeft = document.getElementById("btn-left");
+    const btnUp = document.getElementById("btn-up");
+    const btnRight = document.getElementById("btn-right");
+
+    btnSkipZ.addEventListener("click", () => {
+        triggerSkip();
+    });
+
+    function bindHoldButton(btn, onStart, onEnd, repeatIntervalMs = null) {
+        let intervalId = null;
+
+        const start = (ev) => {
+            ev.preventDefault();
+            btn.classList.add("active");
+            onStart();
+            if (repeatIntervalMs) {
+                clearInterval(intervalId);
+                intervalId = setInterval(onStart, repeatIntervalMs);
+            }
+        };
+
+        const end = (ev) => {
+            if (ev) ev.preventDefault();
+            btn.classList.remove("active");
+            if (intervalId) {
+                clearInterval(intervalId);
+                intervalId = null;
+            }
+            if (onEnd) onEnd();
+        };
+
+        btn.addEventListener("pointerdown", start);
+        btn.addEventListener("pointerup", end);
+        btn.addEventListener("pointerleave", end);
+        btn.addEventListener("pointercancel", end);
+    }
+
+    bindHoldButton(btnLeft, handleMoveLeft, null, 70);
+    bindHoldButton(btnRight, handleMoveRight, null, 70);
+    bindHoldButton(btnUp, handleUpPressStart, handleUpPressEnd, 140);
 </script>
 </body>
 </html>
